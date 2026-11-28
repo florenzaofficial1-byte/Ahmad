@@ -1,6 +1,8 @@
-// GITHUB_PAGES=1 switches to a static export served from /reelstudio (the live
-// demo). Local dev and self-hosting are unaffected.
+// GITHUB_PAGES=1 switches to a static export for GitHub Pages, served from
+// PAGES_BASE_PATH (the repo name, e.g. /Ahmad). Local dev and self-hosting are
+// unaffected.
 const isPages = process.env.GITHUB_PAGES === '1';
+const pagesBasePath = process.env.PAGES_BASE_PATH || '/Ahmad';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -10,7 +12,7 @@ const nextConfig = {
   ...(isPages
     ? {
         output: 'export',
-        basePath: '/reelstudio',
+        basePath: pagesBasePath,
         images: { unoptimized: true },
         trailingSlash: true,
       }

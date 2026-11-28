@@ -27,6 +27,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: '1'
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
           ATTRIBUTION_ACK: https://github.com/ys941
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
